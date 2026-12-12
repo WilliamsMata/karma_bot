@@ -2,10 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { Context as TelegrafContext, Markup, Telegraf } from 'telegraf';
 import { ChatMember, InlineKeyboardMarkup } from 'telegraf/types';
 import type { Update } from 'telegraf/types';
-import {
-  ExtraEditMessageText,
-  ExtraReplyMessage,
-} from 'telegraf/typings/telegram-types';
+import type { Types } from 'telegraf';
 import { GroupsService } from '../../../groups/groups.service';
 import {
   SUPPORTED_LANGUAGES,
@@ -35,6 +32,9 @@ import {
   TextCommandContext,
 } from 'src/telegram/telegram.types';
 import { BaseKarmaCommandHandler } from './base.karma.command.handler';
+
+type ExtraEditMessageText = Types.ExtraEditMessageText;
+type ExtraReplyMessage = Types.ExtraReplyMessage;
 
 const COOLDOWN_OPTIONS = [30, 60, 120, 300, 600];
 const SETTINGS_MENU_ROOT = 'settings:menu:main';

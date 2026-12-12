@@ -1,5 +1,5 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
-import { ExtraReplyMessage } from 'telegraf/typings/telegram-types';
+import type { Types } from 'telegraf';
 import {
   ITextCommandHandler,
   TextCommandContext,
@@ -20,6 +20,8 @@ import {
   SelfInteractionGuard,
   BotInteractionGuard,
 } from '../../guards';
+
+type ExtraReplyMessage = Types.ExtraReplyMessage;
 
 @Injectable()
 export class SendCommandHandler

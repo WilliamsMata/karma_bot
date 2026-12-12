@@ -3,7 +3,7 @@ import {
   formatKarmaHistory,
   formatUsernameForDisplay,
 } from '../command.helpers';
-import { ExtraReplyMessage } from 'telegraf/typings/telegram-types';
+import type { Types } from 'telegraf';
 import {
   buildGetHistoryErrorMessage,
   buildGetHistorySuccessMessage,
@@ -14,6 +14,8 @@ import {
   ITextCommandHandler,
   TextCommandContext,
 } from 'src/telegram/telegram.types';
+
+type ExtraReplyMessage = Types.ExtraReplyMessage;
 
 @Injectable()
 export class GetHistoryCommandHandler

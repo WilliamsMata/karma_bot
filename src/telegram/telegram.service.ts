@@ -2,6 +2,7 @@ import {
   Injectable,
   Logger,
   OnModuleInit,
+  OnApplicationBootstrap,
   OnApplicationShutdown,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -26,7 +27,9 @@ import { KarmaMessageHandler } from './handlers/karma-message.handler';
 import { isTextCommandHandler, TextCommandContext } from './telegram.types';
 
 @Injectable()
-export class TelegramService implements OnModuleInit, OnApplicationShutdown {
+export class TelegramService
+  implements OnModuleInit, OnApplicationBootstrap, OnApplicationShutdown
+{
   private readonly logger = new Logger(TelegramService.name);
   private bot: Telegraf<Context<Update>>;
 
@@ -72,12 +75,15 @@ export class TelegramService implements OnModuleInit, OnApplicationShutdown {
 
     this.registerListeners();
     this.registerHandlerCallbacks();
+    this.messageQueueService.registerBot(this.bot);
 
+    this.logger.log('Telegram Bot initialized.');
+  }
+
+  onApplicationBootstrap() {
     this.bot.launch().catch((err) => {
       this.logger.error('Failed to launch the bot', err);
     });
-
-    this.messageQueueService.registerBot(this.bot);
 
     this.logger.log('Telegram Bot started successfully.');
   }
@@ -127,8 +133,14 @@ export class TelegramService implements OnModuleInit, OnApplicationShutdown {
   }
 
   onApplicationShutdown(signal: string) {
-    if (this.bot) {
+    if (!this.bot) {
+      return;
+    }
+
+    try {
       this.bot.stop(signal);
+    } catch (error) {
+      this.logger.warn('Telegram bot was not running during shutdown', error);
     }
   }
 }

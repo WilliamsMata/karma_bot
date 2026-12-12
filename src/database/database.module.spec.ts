@@ -17,7 +17,8 @@ describe('DatabaseModule', () => {
       MongooseModule: { forRootAsync: forRootAsyncMock },
     }));
 
-    const { DatabaseModule } = await import('./database.module');
+    const { DatabaseModule } =
+      (await import('./database.module')) as typeof import('./database.module');
     expect(DatabaseModule).toBeDefined();
     expect(forRootAsyncMock).toHaveBeenCalled();
 

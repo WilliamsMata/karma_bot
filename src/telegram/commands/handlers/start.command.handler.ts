@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Markup } from 'telegraf';
-import { ExtraReplyMessage } from 'telegraf/typings/telegram-types';
+import type { Types } from 'telegraf';
 import {
   ITextCommandHandler,
   TextCommandContext,
@@ -12,6 +12,8 @@ import {
   buildStartMessage,
 } from '../../dictionary/start.dictionary';
 import { BaseKarmaCommandHandler } from './base.karma.command.handler';
+
+type ExtraReplyMessage = Types.ExtraReplyMessage;
 
 @Injectable()
 export class StartCommandHandler

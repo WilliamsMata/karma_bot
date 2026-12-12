@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-12
+
+### Changed
+
+- **NestJS 12:** Upgraded the framework, platform adapter, testing package, CLI and schematics to NestJS 12.6.x/12.0.x.
+- **Configuration and Validation:** Upgraded `@nestjs/config` to 12.x and Joi to 18.x. The existing Joi schema remains compatible.
+- **TypeScript 6:** Migrated to TypeScript 6.0.3 with `module`/`moduleResolution: nodenext`, explicit `rootDir`, `types` and `paths` settings.
+- **Jest 30 and ESLint 10:** Upgraded the test and lint toolchain. Jest now runs with `--experimental-vm-modules` so it can load the ESM-only NestJS 12 packages.
+- **Telegraf type imports:** Replaced internal `telegraf/typings/telegram-types` imports with the public `Types` namespace.
+- **Lifecycle hooks:** Telegram polling now starts in `onApplicationBootstrap`, after all `onModuleInit` hooks have completed. Graceful shutdown hooks are enabled and tolerate a bot that never started.
+
+### Security
+
+- Production dependency audit remains at zero vulnerabilities. The remaining `npm audit` findings are development-only tooling.
+
 ## [2.2.0] - 2026-12-12
 
 ### Changed

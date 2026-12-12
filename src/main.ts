@@ -7,6 +7,7 @@ setDefaultResultOrder('ipv4first');
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  app.enableShutdownHooks();
   app.enableCors();
 
   app.setGlobalPrefix('api');

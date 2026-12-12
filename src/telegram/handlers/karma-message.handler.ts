@@ -1,6 +1,6 @@
 import { Injectable, OnModuleInit, BadRequestException } from '@nestjs/common';
 import NodeCache from 'node-cache';
-import { ExtraReplyMessage } from 'telegraf/typings/telegram-types';
+import type { Types } from 'telegraf';
 import { TextCommandContext } from '../telegram.types';
 import { SupportedLanguage } from '../../groups/group-settings.service';
 import {
@@ -14,6 +14,8 @@ import { SelfInteractionGuard } from '../guards/self-interaction.guard';
 import { BotInteractionGuard } from '../guards/bot-interaction.guard';
 import { CooldownGuard } from '../guards/cooldown.guard';
 import { TelegramGuard } from '../guards/telegram.guard';
+
+type ExtraReplyMessage = Types.ExtraReplyMessage;
 
 const karmaCooldownCache: NodeCache = new NodeCache();
 const KARMA_REGEX = /(^|\s)(\+|-)1(\s|$)/;

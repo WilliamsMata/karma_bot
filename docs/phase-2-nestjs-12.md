@@ -1,6 +1,7 @@
 # Phase 2 — NestJS 12 modernization plan
 
-Status: **planned, not executed**. Phase 1 (security baseline) is applied on the
+Status: **implemented on `chore/nest12-modernization`**, pending staging
+validation before merge. Phase 1 (security baseline) is applied on the
 `chore/security-upgrade` branch.
 
 ## Goal
@@ -262,16 +263,19 @@ npm audit --omit=dev
 docker build -t karma-bot:phase2 .
 ```
 
-Expected results, based on the validated migration:
+Validation results on `chore/nest12-modernization`:
 
 - `npm run build` passes.
 - 123 unit tests pass.
-- `npm run lint` passes after the cleanup.
+- `npm run lint` passes.
 - `npm audit --omit=dev` reports **0 vulnerabilities**.
-- The full `npm audit` reports about 20 moderate development-only findings
+- The full `npm audit` reports 20 moderate development-only findings
   (Jest/@swc/minimatch toolchain); they do not affect the production image.
 - The Docker image builds with `node:26-alpine` and reports 0 production
   vulnerabilities.
+- A local smoke test against a MongoDB 8 container started the application
+  successfully. Telegram polling failed only because the test used a fake bot
+  token, and shutdown completed with a warning instead of an error.
 
 Smoke test in staging:
 

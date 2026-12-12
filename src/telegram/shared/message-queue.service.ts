@@ -1,8 +1,10 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Telegraf, Context } from 'telegraf';
-import { ExtraReplyMessage } from 'telegraf/typings/telegram-types';
+import type { Types } from 'telegraf';
 import { Subject, from, Subscription } from 'rxjs';
 import { finalize, mergeMap } from 'rxjs/operators';
+
+type ExtraReplyMessage = Types.ExtraReplyMessage;
 
 interface QueueItem {
   chatId: string | number;

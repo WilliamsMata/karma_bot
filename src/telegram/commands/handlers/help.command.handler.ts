@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ExtraReplyMessage } from 'telegraf/typings/telegram-types';
+import type { Types } from 'telegraf';
 import { DEFAULT_COOLDOWN_SECONDS } from '../../../groups/group-settings.service';
 import { buildHelpMessage } from '../../dictionary/help.dictionary';
 import { BaseKarmaCommandHandler } from './base.karma.command.handler';
@@ -7,6 +7,8 @@ import {
   ITextCommandHandler,
   TextCommandContext,
 } from 'src/telegram/telegram.types';
+
+type ExtraReplyMessage = Types.ExtraReplyMessage;
 
 @Injectable()
 export class HelpCommandHandler
