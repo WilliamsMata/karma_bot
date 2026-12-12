@@ -1,8 +1,12 @@
 # Phase 2 — NestJS 12 modernization plan
 
-Status: **implemented on `chore/nest12-modernization`**, pending staging
-validation before merge. Phase 1 (security baseline) is applied on the
-`chore/security-upgrade` branch.
+Status: **implemented and validated in Railway staging** on
+`chore/nest12-modernization`. Production has not been updated. Phase 1
+(security baseline) is applied on the `chore/security-upgrade` branch.
+
+Staging deployment: `https://karmabot-staging.up.railway.app` (API), with a
+separate Telegram test bot and the `karma_bot_staging` database on the existing
+MongoDB Atlas cluster.
 
 ## Goal
 
@@ -276,6 +280,9 @@ Validation results on `chore/nest12-modernization`:
 - A local smoke test against a MongoDB 8 container started the application
   successfully. Telegram polling failed only because the test used a fake bot
   token, and shutdown completed with a warning instead of an error.
+- Railway staging deployed Phase 1 and then Phase 2 successfully. The API
+  returned HTTP 200 from `/api/karma/total`, Telegram polling started with the
+  staging bot, and the deployment logs contained no errors.
 
 Smoke test in staging:
 
