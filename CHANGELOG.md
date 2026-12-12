@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Jest 30 and ESLint 10:** Upgraded the test and lint toolchain. Jest now runs with `--experimental-vm-modules` so it can load the ESM-only NestJS 12 packages.
 - **Telegraf type imports:** Replaced internal `telegraf/typings/telegram-types` imports with the public `Types` namespace.
 - **Lifecycle hooks:** Telegram polling now starts in `onApplicationBootstrap`, after all `onModuleInit` hooks have completed. Graceful shutdown hooks are enabled and tolerate a bot that never started.
+- The production rollout and rollback runbook is documented in [`docs/production-rollout.md`](docs/production-rollout.md).
 
 ### Security
 

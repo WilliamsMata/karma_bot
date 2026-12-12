@@ -8,6 +8,9 @@ Staging deployment: `https://karmabot-staging.up.railway.app` (API), with a
 separate Telegram test bot and the `karma_bot_staging` database on the existing
 MongoDB Atlas cluster.
 
+Production rollout and rollback steps are documented in
+[`production-rollout.md`](production-rollout.md).
+
 ## Goal
 
 Move the application from NestJS 11 to NestJS 12 and align the development
