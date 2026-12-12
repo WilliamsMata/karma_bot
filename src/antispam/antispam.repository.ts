@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
-import { Connection, FilterQuery, Model } from 'mongoose';
+import { Connection, QueryFilter, Model } from 'mongoose';
 import { AbstractRepository } from '../database/abstract.repository';
 import { KarmaTransaction } from './schemas/karma-transaction.schema';
 
@@ -17,13 +17,13 @@ export class AntispamRepository extends AbstractRepository<KarmaTransaction> {
   }
 
   async countTransactions(
-    filter: FilterQuery<KarmaTransaction>,
+    filter: QueryFilter<KarmaTransaction>,
   ): Promise<number> {
     return this.model.countDocuments(filter);
   }
 
   async findLastTransactions(
-    filter: FilterQuery<KarmaTransaction>,
+    filter: QueryFilter<KarmaTransaction>,
     limit: number,
   ): Promise<KarmaTransaction[]> {
     return this.model

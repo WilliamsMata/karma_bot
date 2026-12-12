@@ -71,7 +71,7 @@ describe('UsersRepository', () => {
           },
           $setOnInsert: { userId: telegramUser.id },
         },
-        { lean: true, upsert: true, new: true },
+        { lean: true, upsert: true, returnDocument: 'after' },
       );
       expect(result).toEqual(mockUser);
     });
@@ -176,7 +176,7 @@ describe('UsersRepository', () => {
       expect(mockUserModel.findOneAndUpdate).toHaveBeenCalledWith(
         { userId: 123 },
         { bannedUntil: date },
-        { lean: true, new: true },
+        { lean: true, returnDocument: 'after' },
       );
       expect(result?.bannedUntil).toEqual(date);
     });

@@ -69,11 +69,11 @@ describe('AbstractRepository', () => {
       };
       saveMock.mockResolvedValue(savedDoc);
 
-      const result = await repository.create({ name: 'alice' } as TestDoc);
+      const result = await repository.create({ name: 'alice' });
 
       expect(modelCtor).toHaveBeenCalledWith({
         name: 'alice',
-        _id: expect.any(Types.ObjectId) as unknown as Types.ObjectId,
+        _id: expect.any(Types.ObjectId) as Types.ObjectId,
       });
       expect(saveMock).toHaveBeenCalledWith(undefined);
       expect(result).toEqual({ _id: savedDocId, name: 'alice' });
@@ -121,7 +121,7 @@ describe('AbstractRepository', () => {
       expect(findOneAndUpdateMock).toHaveBeenCalledWith(
         { _id: '1' },
         { name: 'updated' },
-        { lean: true, new: true },
+        { lean: true, returnDocument: 'after' },
       );
       expect(result).toBe(updated);
     });
@@ -152,7 +152,7 @@ describe('AbstractRepository', () => {
       expect(findOneAndUpdateMock).toHaveBeenCalledWith(
         { name: 'carol' },
         { $set: { name: 'carol' } },
-        { lean: true, upsert: true, new: true },
+        { lean: true, upsert: true, returnDocument: 'after' },
       );
       expect(result).toBe(doc);
     });
@@ -209,7 +209,8 @@ describe('AbstractRepository', () => {
     it('should start a session and transaction', async () => {
       const session = await repository.startTransaction();
 
-      expect(connectionMock.startSession as jest.Mock).toHaveBeenCalled();
+      // eslint-disable-next-line @typescript-eslint/unbound-method
+      expect(connectionMock.startSession).toHaveBeenCalled();
       expect(startTransactionMock).toHaveBeenCalled();
       expect(session).toBe(sessionMock);
     });
@@ -228,6 +229,7 @@ describe('AbstractRepository', () => {
         return Promise.resolve(resultValue);
       });
 
+      // eslint-disable-next-line @typescript-eslint/unbound-method
       expect(connectionMock.startSession).toHaveBeenCalled();
       expect(withTransactionMock).toHaveBeenCalled();
       expect(endSessionMock).toHaveBeenCalled();

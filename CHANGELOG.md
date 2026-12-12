@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-12
+
+### Changed
+
+- **Node.js 26:** Raised the runtime requirement to Node.js 26 and updated the Docker images to `node:26-alpine`.
+- **Mongoose 9:** Upgraded `mongoose` to 9.x and `@nestjs/mongoose` to 11.0.4. Migrated `FilterQuery` to `QueryFilter` and replaced the deprecated `new: true` option with `returnDocument: 'after'`.
+- **Dependency Maintenance:** Updated NestJS 11 packages, `@nestjs/config`, `@nestjs/throttler`, Joi, TypeScript, ESLint, Prettier and the rest of the development toolchain to their latest compatible releases.
+- The planned NestJS 12 migration is documented in [`docs/phase-2-nestjs-12.md`](docs/phase-2-nestjs-12.md).
+
+### Security
+
+- Removed all production dependency vulnerabilities, including the critical `mongodb` driver advisory inherited from Mongoose 8.
+- Remaining `npm audit` findings are limited to development-only tooling and have no impact on the production image.
+
 ## [2.1.0] - 2025-10-08
 
 ### Added

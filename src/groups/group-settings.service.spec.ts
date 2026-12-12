@@ -14,7 +14,7 @@ describe('GroupSettingsService', () => {
     groupId: 1,
     cooldownSeconds: 30,
     language: 'es',
-  } as GroupSettings;
+  };
 
   const repo = {
     findOneByGroupId: jest.fn(),
@@ -54,7 +54,7 @@ describe('GroupSettingsService', () => {
         language: DEFAULT_LANGUAGE,
       };
       repo.findOneByGroupId.mockResolvedValue(null);
-      repo.upsert.mockResolvedValue(created as GroupSettings);
+      repo.upsert.mockResolvedValue(created);
 
       const result = await service.ensureDefaults(settings.groupId);
 
@@ -101,14 +101,14 @@ describe('GroupSettingsService', () => {
       repo.findOneByGroupId.mockResolvedValue({
         ...settings,
         language: 'xx',
-      } as GroupSettings);
+      });
       await expect(service.getLanguage(1)).resolves.toBe(DEFAULT_LANGUAGE);
     });
   });
 
   describe('updateCooldownSeconds', () => {
     it('upserts cooldown and returns result', async () => {
-      const updated = { ...settings, cooldownSeconds: 99 } as GroupSettings;
+      const updated = { ...settings, cooldownSeconds: 99 };
       repo.upsert.mockResolvedValue(updated);
 
       const result = await service.updateCooldownSeconds(1, 99);
@@ -130,7 +130,7 @@ describe('GroupSettingsService', () => {
     });
 
     it('updates supported language', async () => {
-      const updated = { ...settings, language: 'ru' } as GroupSettings;
+      const updated = { ...settings, language: 'ru' };
       repo.upsert.mockResolvedValue(updated);
 
       const result = await service.updateLanguage(1, 'ru');

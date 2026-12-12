@@ -411,7 +411,7 @@ describe('KarmaService', () => {
       karmaDoc({ group: new Types.ObjectId() }),
     ]);
     groupsService.findPublicGroupsByIds.mockResolvedValue([
-      { _id: 1 as unknown as Types.ObjectId, groupId: 1 } as Group,
+      { _id: 1 as unknown as Types.ObjectId, groupId: 1 },
     ]);
 
     const result = await service.getGroupsForUser({ userId: 1 });

@@ -33,11 +33,11 @@ describe('AntispamModule', () => {
       .overrideProvider(getConnectionToken())
       .useValue(connectionMock)
       .overrideProvider(UsersService)
-      .useValue({} as UsersService)
+      .useValue({})
       .overrideProvider(UsersRepository)
-      .useValue({} as UsersRepository)
+      .useValue({})
       .overrideProvider(AntispamRepository)
-      .useValue({} as AntispamRepository)
+      .useValue({})
       .compile();
   });
 

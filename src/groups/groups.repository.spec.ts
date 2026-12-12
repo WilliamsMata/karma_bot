@@ -1,5 +1,5 @@
 import { Logger } from '@nestjs/common';
-import { ClientSession, Connection, Model, Types } from 'mongoose';
+import { Connection, Model, Types } from 'mongoose';
 import { GroupsRepository } from './groups.repository';
 import { Group } from './schemas/group.schema';
 import type { ITelegramChat } from '../telegram/telegram.interfaces';
@@ -25,7 +25,7 @@ describe('GroupsRepository', () => {
   }) as unknown as Model<Group>;
 
   const connectionMock = {
-    startSession: jest.fn().mockResolvedValue({} as ClientSession),
+    startSession: jest.fn().mockResolvedValue({}),
   } as unknown as Connection;
 
   let repository: GroupsRepository;
@@ -46,7 +46,7 @@ describe('GroupsRepository', () => {
     expect(findOneAndUpdateMock).toHaveBeenCalledWith(
       { groupId: chat.id },
       { $set: { groupName: chat.title } },
-      { lean: true, upsert: true, new: true },
+      { lean: true, upsert: true, returnDocument: 'after' },
     );
     expect(result).toBe(doc);
   });

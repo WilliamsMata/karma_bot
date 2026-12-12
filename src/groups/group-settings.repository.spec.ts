@@ -1,5 +1,5 @@
 import { Logger } from '@nestjs/common';
-import { ClientSession, Connection, Model, Types } from 'mongoose';
+import { Connection, Model, Types } from 'mongoose';
 import { GroupSettingsRepository } from './group-settings.repository';
 import { GroupSettings } from './schemas/group-settings.schema';
 
@@ -20,7 +20,7 @@ describe('GroupSettingsRepository', () => {
   }) as unknown as Model<GroupSettings>;
 
   const connectionMock = {
-    startSession: jest.fn().mockResolvedValue({} as ClientSession),
+    startSession: jest.fn().mockResolvedValue({}),
   } as unknown as Connection;
 
   let repository: GroupSettingsRepository;

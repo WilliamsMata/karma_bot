@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
-import { Connection, FilterQuery, Model } from 'mongoose';
+import { Connection, QueryFilter, Model } from 'mongoose';
 import { AbstractRepository } from '../database/abstract.repository';
 import { GroupSettings } from './schemas/group-settings.schema';
 
@@ -16,7 +16,7 @@ export class GroupSettingsRepository extends AbstractRepository<GroupSettings> {
   }
 
   async findOneByGroupId(groupId: number): Promise<GroupSettings | null> {
-    const filterQuery: FilterQuery<GroupSettings> = { groupId };
+    const filterQuery: QueryFilter<GroupSettings> = { groupId };
     return this.findOne(filterQuery).catch(() => null);
   }
 }

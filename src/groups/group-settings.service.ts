@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { FilterQuery, UpdateQuery } from 'mongoose';
+import { QueryFilter, UpdateQuery } from 'mongoose';
 import { GroupSettings } from './schemas/group-settings.schema';
 import { GroupSettingsRepository } from './group-settings.repository';
 
@@ -21,7 +21,7 @@ export class GroupSettingsService {
       return existing;
     }
 
-    const filterQuery: FilterQuery<GroupSettings> = { groupId };
+    const filterQuery: QueryFilter<GroupSettings> = { groupId };
     const updateQuery: UpdateQuery<GroupSettings> = {
       $setOnInsert: {
         groupId,
@@ -52,7 +52,7 @@ export class GroupSettingsService {
     groupId: number,
     cooldownSeconds: number,
   ): Promise<GroupSettings> {
-    const filterQuery: FilterQuery<GroupSettings> = { groupId };
+    const filterQuery: QueryFilter<GroupSettings> = { groupId };
     const updateQuery: UpdateQuery<GroupSettings> = {
       $set: { cooldownSeconds },
       $setOnInsert: { groupId },
@@ -69,7 +69,7 @@ export class GroupSettingsService {
       throw new Error(`Unsupported language: ${language}`);
     }
 
-    const filterQuery: FilterQuery<GroupSettings> = { groupId };
+    const filterQuery: QueryFilter<GroupSettings> = { groupId };
     const updateQuery: UpdateQuery<GroupSettings> = {
       $set: { language },
       $setOnInsert: { groupId },

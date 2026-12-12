@@ -3,7 +3,7 @@ import { InjectConnection, InjectModel } from '@nestjs/mongoose';
 import {
   ClientSession,
   Connection,
-  FilterQuery,
+  QueryFilter,
   Model,
   UpdateQuery,
   Types,
@@ -51,7 +51,7 @@ export class KarmaRepository extends AbstractRepository<Karma> {
     session?: ClientSession;
   }) {
     const { senderId, groupId, incValue, session } = params;
-    const filterQuery: FilterQuery<Karma> = { user: senderId, group: groupId };
+    const filterQuery: QueryFilter<Karma> = { user: senderId, group: groupId };
     const updateQuery: UpdateQuery<Karma> =
       incValue === 1 ? { $inc: { givenKarma: 1 } } : { $inc: { givenHate: 1 } };
     return this.upsert(filterQuery, updateQuery, { session });
@@ -65,7 +65,7 @@ export class KarmaRepository extends AbstractRepository<Karma> {
     session?: ClientSession;
   }) {
     const { receiverId, groupId, incValue, historyEntry, session } = params;
-    const filterQuery: FilterQuery<Karma> = {
+    const filterQuery: QueryFilter<Karma> = {
       user: receiverId,
       group: groupId,
     };
@@ -117,7 +117,7 @@ export class KarmaRepository extends AbstractRepository<Karma> {
     groupId: Types.ObjectId;
   }): Promise<PopulatedKarma | null> {
     const { userId, groupId } = params;
-    const filterQuery: FilterQuery<Karma> = { user: userId, group: groupId };
+    const filterQuery: QueryFilter<Karma> = { user: userId, group: groupId };
     return this.findOneAndPopulate({ filterQuery, populatePath: 'user' });
   }
 
@@ -184,7 +184,7 @@ export class KarmaRepository extends AbstractRepository<Karma> {
   }
 
   async findWithPopulatedUser(params: {
-    filterQuery: FilterQuery<Karma>;
+    filterQuery: QueryFilter<Karma>;
     sortQuery: { [key: string]: 1 | -1 };
     limit: number;
   }): Promise<PopulatedKarma[]> {
@@ -202,7 +202,7 @@ export class KarmaRepository extends AbstractRepository<Karma> {
   }
 
   async findOneAndPopulate(params: {
-    filterQuery: FilterQuery<Karma>;
+    filterQuery: QueryFilter<Karma>;
     populatePath: string;
   }): Promise<PopulatedKarma | null> {
     const { filterQuery, populatePath } = params;
@@ -234,7 +234,7 @@ export class KarmaRepository extends AbstractRepository<Karma> {
     } = params;
     this.sanitizeHistoryEntries(senderKarmaDoc);
     senderKarmaDoc.karma -= quantity;
-    senderKarmaDoc.history.push(senderHistory as unknown as KarmaHistory);
+    senderKarmaDoc.history.push(senderHistory);
     const savedSenderDoc = await senderKarmaDoc.save({ session });
 
     const updatedReceiverDoc = await this.upsert(

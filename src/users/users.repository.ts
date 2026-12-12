@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectModel, InjectConnection } from '@nestjs/mongoose';
-import { Model, Connection, FilterQuery, UpdateQuery } from 'mongoose';
+import { Model, Connection, QueryFilter, UpdateQuery } from 'mongoose';
 import { AbstractRepository } from '../database/abstract.repository';
 import { ITelegramUser } from '../telegram/telegram.interfaces';
 import { User } from './schemas/user.schema';
@@ -17,7 +17,7 @@ export class UsersRepository extends AbstractRepository<User> {
   }
 
   async findOrCreate(userData: ITelegramUser): Promise<User | null> {
-    const filterQuery: FilterQuery<User> = { userId: userData.id };
+    const filterQuery: QueryFilter<User> = { userId: userData.id };
     const documentToUpsert: UpdateQuery<User> = {
       $set: {
         firstName: userData.first_name,
@@ -49,7 +49,7 @@ export class UsersRepository extends AbstractRepository<User> {
     return this.findOne(filterQuery).catch(() => null);
   }
 
-  async countDocuments(filterQuery: FilterQuery<User> = {}): Promise<number> {
+  async countDocuments(filterQuery: QueryFilter<User> = {}): Promise<number> {
     return this.model.countDocuments(filterQuery);
   }
 

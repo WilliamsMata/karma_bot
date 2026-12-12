@@ -1,6 +1,6 @@
 import { Logger, NotFoundException } from '@nestjs/common';
 import {
-  FilterQuery,
+  QueryFilter,
   Model,
   Types,
   UpdateQuery,
@@ -27,13 +27,11 @@ export abstract class AbstractRepository<TDocument extends AbstractDocument> {
       ...document,
       _id: new Types.ObjectId(),
     });
-    return (
-      await createdDocument.save(options)
-    ).toJSON() as unknown as TDocument;
+    return (await createdDocument.save(options)).toJSON();
   }
 
   async findOne(
-    filterQuery: FilterQuery<TDocument>,
+    filterQuery: QueryFilter<TDocument>,
     options?: QueryOptions,
   ): Promise<TDocument | null> {
     const document = await this.model.findOne(
@@ -51,13 +49,13 @@ export abstract class AbstractRepository<TDocument extends AbstractDocument> {
   }
 
   async findOneAndUpdate(
-    filterQuery: FilterQuery<TDocument>,
+    filterQuery: QueryFilter<TDocument>,
     update: UpdateQuery<TDocument>,
     options?: QueryOptions,
   ): Promise<TDocument> {
     const document = await this.model.findOneAndUpdate(filterQuery, update, {
       lean: true,
-      new: true,
+      returnDocument: 'after',
       ...options,
     });
 
@@ -70,27 +68,23 @@ export abstract class AbstractRepository<TDocument extends AbstractDocument> {
   }
 
   async upsert(
-    filterQuery: FilterQuery<TDocument>,
+    filterQuery: QueryFilter<TDocument>,
     document: UpdateQuery<TDocument>,
     options?: QueryOptions,
   ): Promise<TDocument> {
     return this.model.findOneAndUpdate(filterQuery, document, {
       lean: true,
       upsert: true,
-      new: true,
+      returnDocument: 'after',
       ...options,
     }) as Promise<TDocument>;
   }
 
   async find(
-    filterQuery: FilterQuery<TDocument>,
+    filterQuery: QueryFilter<TDocument>,
     options?: QueryOptions,
   ): Promise<TDocument[]> {
-    return this.model.find(
-      filterQuery,
-      {},
-      { lean: true, ...options },
-    ) as Promise<TDocument[]>;
+    return this.model.find(filterQuery, {}, { lean: true, ...options });
   }
 
   async findById(id: string): Promise<TDocument> {

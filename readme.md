@@ -86,7 +86,7 @@ The codebase is structured following SOLID principles to ensure it is maintainab
 ### 🔧 Installation & Setup
 
 1.  **Prerequisites:**
-    - Node.js (v18.x or higher)
+    - Node.js (v26.x or higher)
     - npm or yarn
     - A running MongoDB instance (local or cloud)
     - A Telegram Bot Token and Username (from [@BotFather](https://t.me/BotFather))

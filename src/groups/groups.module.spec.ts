@@ -33,9 +33,9 @@ describe('GroupsModule', () => {
       .overrideProvider(getModelToken(GroupSettings.name))
       .useValue(groupSettingsModelMock)
       .overrideProvider(GroupsRepository)
-      .useValue({} as GroupsRepository)
+      .useValue({})
       .overrideProvider(GroupSettingsRepository)
-      .useValue({} as GroupSettingsRepository)
+      .useValue({})
       .compile();
   });
 

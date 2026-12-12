@@ -14,7 +14,7 @@ describe('KarmaRepository', () => {
   const saveMock = jest.fn();
 
   const connectionMock = {
-    startSession: jest.fn().mockResolvedValue({} as ClientSession),
+    startSession: jest.fn().mockResolvedValue({}),
   } as unknown as Connection;
 
   const modelMock = {
@@ -36,7 +36,7 @@ describe('KarmaRepository', () => {
   });
 
   it('updateSenderKarma increments given counts', async () => {
-    upsertMock.mockResolvedValue({} as Karma);
+    upsertMock.mockResolvedValue({});
     const senderId = objectId();
     const groupId = objectId();
 
@@ -61,7 +61,7 @@ describe('KarmaRepository', () => {
     const receiverId = objectId();
     const groupId = objectId();
     const historyEntry = { karmaChange: 1 } as KarmaHistoryPayload;
-    upsertMock.mockResolvedValue({ karma: 5 } as Karma);
+    upsertMock.mockResolvedValue({ karma: 5 });
 
     await repository.updateReceiverKarma({
       receiverId,
@@ -124,7 +124,7 @@ describe('KarmaRepository', () => {
     } as unknown as Document<unknown, unknown, Karma> & Karma;
 
     saveMock.mockResolvedValue(senderDoc);
-    upsertMock.mockResolvedValue({ karma: 7 } as Karma);
+    upsertMock.mockResolvedValue({ karma: 7 });
 
     const result = await repository.executeKarmaTransferInTransaction({
       senderKarmaDoc: senderDoc,

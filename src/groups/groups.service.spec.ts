@@ -14,14 +14,14 @@ describe('GroupsService', () => {
     _id: new Types.ObjectId(),
     groupId: 123,
     groupName: 'Chat',
-  } as Group;
+  };
 
   const settings: GroupSettings = {
     _id: new Types.ObjectId(),
     groupId: 123,
     cooldownSeconds: 60,
     language: 'en',
-  } as GroupSettings;
+  };
 
   const repo = {
     findOrCreate: jest.fn(),
@@ -131,10 +131,7 @@ describe('GroupsService', () => {
 
   describe('getDistinctGroupIds', () => {
     it('returns list of groupIds', async () => {
-      repo.findAll.mockResolvedValue([
-        group,
-        { ...group, groupId: 2 } as Group,
-      ]);
+      repo.findAll.mockResolvedValue([group, { ...group, groupId: 2 }]);
       await expect(service.getDistinctGroupIds()).resolves.toEqual([123, 2]);
     });
   });
@@ -177,7 +174,7 @@ describe('GroupsService', () => {
 
   describe('updateGroupLanguage', () => {
     it('updates language via settings service', async () => {
-      const updatedSettings = { ...settings, language: 'ru' } as GroupSettings;
+      const updatedSettings = { ...settings, language: 'ru' };
       settingsService.updateLanguage.mockResolvedValue(updatedSettings);
 
       const result = await service.updateGroupLanguage(group.groupId, 'ru');
